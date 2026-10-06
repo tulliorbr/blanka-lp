@@ -9,13 +9,13 @@ Todo o conteúdo abaixo deve ser implementado em `src/content/` (ver [02-arquite
 | # | Seção | Âncora | Arquivo de conteúdo | Origem |
 |---|---|---|---|---|
 | 0 | Header | — | `site.ts` | [PROPOSTA] |
-| 1 | Hero | `#inicio` | `hero.ts` | [PROPOSTA] |
+| 1 | Hero | `#inicio` | `hero.ts` | Aprovado (opção A) |
 | 2 | Sobre mim | `#sobre` | `about.ts` | PDF |
 | 3 | No que a terapia pode te ajudar | `#como-ajuda` | `pains.ts` | PDF |
 | 4 | Como funciona o atendimento | `#atendimento` | `howItWorks.ts` | PDF |
 | 5 | Formação e experiência | `#formacao` | `education.ts` | PDF |
 | 6 | Quando é hora de buscar atendimento? | `#quando-buscar` | `signs.ts` | PDF |
-| 7 | CTA final + Rodapé | `#contato` | `site.ts` | PDF + [PROPOSTA] |
+| 7 | CTA final + Rodapé | `#contato` | `site.ts` | PDF + aprovado |
 
 ---
 
@@ -26,7 +26,7 @@ Todo o conteúdo abaixo deve ser implementado em `src/content/` (ver [02-arquite
 - Mobile: botão de menu (hambúrguer animado → X) abrindo painel em tela cheia.
 - CTA compacto: "Agendar"
 
-## 1. Hero [PROPOSTA]
+## 1. Hero (aprovado: opção A)
 
 O PDF não tem Hero. Proposta construída a partir da própria copy dela:
 
@@ -114,7 +114,7 @@ Fechamento:
 
 - **CTA:** Agendar primeira consulta
 
-## 7. CTA final + Rodapé [PROPOSTA]
+## 7. CTA final + Rodapé (aprovado)
 
 - Bloco final colorido reaproveitando a frase "Dar o primeiro passo já é um ato corajoso de cuidado consigo mesmo(a)." se o checklist não for usado como fechamento; caso contrário, usar só o rodapé.
 - Rodapé: nome, **CRP**, cidade/UF, WhatsApp, Instagram, e-mail, link de mapa (se houver consultório com endereço público), ano/©.

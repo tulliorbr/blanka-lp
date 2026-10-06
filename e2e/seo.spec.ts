@@ -40,7 +40,14 @@ test.describe('SEO/AEO', () => {
     const graph = JSON.parse(raw ?? '{}')['@graph'] as {
       '@type': string;
       mainEntity?: unknown[];
+      sameAs?: string[];
     }[];
+    // Perfis oficiais ligam a pessoa às redes (identidade única para Google e IAs).
+    expect(graph.find((n) => n['@type'] === 'Person')?.sameAs).toEqual([
+      'https://www.instagram.com/blankapsico/',
+      'https://www.linkedin.com/in/blankapf/',
+      'https://www.tiktok.com/@blanka.finoketti',
+    ]);
     const types = graph.map((n) => n['@type']);
     expect(types).toEqual(
       expect.arrayContaining(['WebSite', 'WebPage', 'Person', 'MedicalBusiness', 'FAQPage']),

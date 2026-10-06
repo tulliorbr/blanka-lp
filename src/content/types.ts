@@ -8,6 +8,15 @@ export type CtaLocation =
 export type BookingConfig =
   { kind: 'whatsapp'; phone: string; message: string } | { kind: 'url'; href: string };
 
+export type SocialNetwork = 'instagram' | 'linkedin' | 'tiktok';
+
+export interface SocialLink {
+  network: SocialNetwork;
+  label: string;
+  handle: string;
+  href: string;
+}
+
 export interface NavItem {
   label: string;
   href: `#${string}`;

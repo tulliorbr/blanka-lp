@@ -14,6 +14,8 @@ type EventMap = {
   /** Só a QUANTIDADE de sinais marcados, nunca quais. */
   signs_checked: { signs_count: number };
   menu_open: Record<string, never>;
+  /** Clique num perfil (instagram, linkedin, tiktok) no rodapé. */
+  social_click: { network: string };
 };
 export type AnalyticsEvent = keyof EventMap;
 

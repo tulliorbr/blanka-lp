@@ -1,5 +1,5 @@
-// [PROPOSTA] Perguntas frequentes para SEO/AEO. As respostas usam só fatos do PDF da Blanka;
-// aguardam aprovação dela. Sem preços e sem promessa de resultado (CFP).
+// Perguntas frequentes para SEO/AEO (aprovadas pela Blanka). As respostas usam só fatos do PDF;
+// sem preços e sem promessa de resultado (CFP).
 export interface FaqItem {
   id: string;
   question: string;

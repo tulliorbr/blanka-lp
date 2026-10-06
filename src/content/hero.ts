@@ -1,6 +1,6 @@
 import type { ChipContent } from './types.ts';
 
-// [PROPOSTA] O PDF não tem Hero. Aguardando aprovação da Blanka (opção A das specs).
+// Texto do Hero (não está no PDF): opção A das specs, aprovada pela Blanka.
 const chips: ChipContent[] = [
   { icon: 'monitor', label: 'Online ou presencial', tone: 'sky' },
   { icon: 'clock', label: 'Sessões de 50 min', tone: 'sun' },

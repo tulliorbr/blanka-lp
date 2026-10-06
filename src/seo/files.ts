@@ -102,6 +102,7 @@ export function llmsTxt(siteUrl: string) {
     `- WhatsApp: ${site.phoneDisplay} (${whatsapp})`,
     `- Registro profissional: ${site.crp}`,
     `- Local: Santa Cruz do Sul/RS e online`,
+    ...site.social.map((s) => `- ${s.label}: ${s.handle} (${s.href})`),
     '',
   ].join('\n');
 }

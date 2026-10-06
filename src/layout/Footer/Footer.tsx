@@ -3,6 +3,7 @@ import { bookingHref } from '@/lib/booking';
 import { setConsent } from '@/lib/consent';
 import { Container } from '@/ui/Container';
 import { Icon } from '@/ui/Icon';
+import { SocialLinks } from './SocialLinks';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -12,7 +13,6 @@ export function Footer() {
       label: `WhatsApp ${site.phoneDisplay}`,
       href: bookingHref(site.booking),
     },
-    site.instagram && { icon: 'sparkles' as const, label: 'Instagram', href: site.instagram },
     site.email && { icon: 'mail' as const, label: site.email, href: `mailto:${site.email}` },
   ].filter((c) => !!c);
 
@@ -65,6 +65,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <SocialLinks />
           </address>
         </div>
 

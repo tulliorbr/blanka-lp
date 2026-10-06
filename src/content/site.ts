@@ -1,7 +1,7 @@
-import type { BookingConfig, NavItem } from './types.ts';
+import type { BookingConfig, NavItem, SocialLink } from './types.ts';
 
 /**
- * TODO(Blanka): preencher Instagram e e-mail (opcionais) antes do lançamento.
+ * TODO(Blanka): preencher o e-mail (opcional; só aparece no rodapé se preenchido).
  */
 const booking: BookingConfig = {
   kind: 'whatsapp',
@@ -18,6 +18,27 @@ const nav: NavItem[] = [
   { label: 'Dúvidas', href: '#perguntas' },
 ];
 
+const social: SocialLink[] = [
+  {
+    network: 'instagram',
+    label: 'Instagram',
+    handle: '@blankapsico',
+    href: 'https://www.instagram.com/blankapsico/',
+  },
+  {
+    network: 'linkedin',
+    label: 'LinkedIn',
+    handle: 'blankapf',
+    href: 'https://www.linkedin.com/in/blankapf/',
+  },
+  {
+    network: 'tiktok',
+    label: 'TikTok',
+    handle: '@blanka.finoketti',
+    href: 'https://www.tiktok.com/@blanka.finoketti',
+  },
+];
+
 export const site = {
   name: 'Blanka Finoketti',
   role: 'Psicóloga',
@@ -25,7 +46,8 @@ export const site = {
   phoneDisplay: '(55) 9 9666-2726',
   city: 'Santa Cruz do Sul/RS',
   url: 'https://blankapsico.com',
-  instagram: undefined as string | undefined,
+  /** Perfis oficiais: rodapé + "sameAs" no JSON-LD (identidade única para Google e IAs). */
+  social,
   email: undefined as string | undefined,
   ctaLabel: 'Agendar primeira consulta',
   ctaShortLabel: 'Agendar',

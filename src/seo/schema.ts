@@ -58,7 +58,7 @@ export function buildJsonLd(siteUrl: string, dateModified: string) {
     addressRegion: 'RS',
     addressCountry: 'BR',
   };
-  const sameAs = [site.instagram].filter(Boolean);
+  const sameAs = site.social.map((s) => s.href);
 
   const services = [
     {

@@ -8,7 +8,7 @@ Tudo gerado a partir do conteúdo (fonte única) por `seo.plugin.ts` + `src/seo/
 - `<title>` (≤ 60): **Psicóloga em Santa Cruz do Sul e online | Blanka Finoketti**; `description` (≤ 155); `robots` com `max-image-preview:large`; canonical; `hreflang` pt-BR; `geo.region` BR-RS.
 - Open Graph + Twitter Card com `og-image.jpg` (1200×630, 57 KB, gerada por `scripts/generate-icons.mjs`).
 - **JSON-LD**: WebSite, WebPage, ImageObject, Person (UNISC, CRP, áreas), MedicalBusiness (endereço da cidade, telefone, serviços online/presencial/Terapia do Esquema), FAQPage.
-- **Perguntas frequentes** visíveis na página (`src/content/faq.ts`, [PROPOSTA]) — respostas sempre no HTML, mesmo recolhidas.
+- **Perguntas frequentes** visíveis na página (`src/content/faq.ts`, aprovadas pela Blanka) — respostas sempre no HTML, mesmo recolhidas.
 - `robots.txt` libera explicitamente robôs de busca e de IA; `sitemap.xml` com `lastmod` e imagem; `/llms.txt` (llmstxt.org) com o resumo da página para assistentes.
 - Ícones: favicon SVG + PNG 48px (exigência do Google), apple-touch-icon, manifest com ícones 192/512/maskable.
 - HTML semântico: um `h1`, `h2` por seção, `h3` nas perguntas, contato em `<address>`.

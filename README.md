@@ -53,12 +53,15 @@ Preencher em `src/content/site.ts` (em dev aparece um aviso no console enquanto 
 
 - [x] **CRP** (07/44873)
 - [x] **WhatsApp** ((55) 9 9666-2726 — ou trocar `booking` para `{ kind: 'url', href }` se usar agenda online)
-- [ ] Instagram / e-mail (opcionais — só aparecem no rodapé se preenchidos)
+- [x] Redes sociais (Instagram, LinkedIn, TikTok) no rodapé e no `sameAs`; e-mail opcional ainda vazio
 - [x] Foto (original em `assets/photos/blanka.jpeg`; para trocar, substitua o arquivo e rode `npm run images`)
-- [ ] Aprovar textos marcados `[PROPOSTA]` em `src/content/hero.ts` e `finalCta.ts`
-- [ ] Domínio definitivo: definir `VITE_SITE_URL` na hospedagem (canonical, Open Graph, sitemap, robots e llms.txt são gerados com ela)
+- [x] Título do topo (`hero.ts`) aprovado
+- [x] Bloco final (`finalCta.ts`, "Vamos conversar?") aprovado
+- [x] Domínio `https://blankapsico.com` (Vercel, com `VITE_SITE_URL`; canonical, Open Graph, sitemap, robots e llms.txt são gerados com ela)
+- [x] Adicionar `www.blankapsico.com` no projeto da Vercel redirecionando para `blankapsico.com`
 - [x] Imagem de compartilhamento `public/og-image.jpg` e ícones (`npm run images` regenera)
-- [ ] Aprovar as Perguntas frequentes (`src/content/faq.ts`, marcadas [PROPOSTA])
-- [ ] Depois de publicar: Google Search Console e Bing Webmaster Tools (enviar `/sitemap.xml`) e perfil no Google Empresas
+- [x] Perguntas frequentes (`src/content/faq.ts`) aprovadas
+- [x] Google Search Console (verificado por DNS) e Bing Webmaster Tools (meta tag), com sitemap enviado
+- [x] Perfil da Empresa no Google e cadastro e-Psi com os mesmos dados (nome, CRP, telefone, site); quando existirem, incluir os links em `site.social`
 - [x] Google Analytics 4 (`G-HYM64H7RVD`) com aviso de cookies; configurar o painel do GA (ver `docs/specs/07-seo-etica-lgpd.md`)
-- [ ] Checklist ético do CFP em `docs/specs/07-seo-etica-lgpd.md`
+- [x] Checklist ético do CFP em `docs/specs/07-seo-etica-lgpd.md`
