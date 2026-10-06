@@ -1,0 +1,45 @@
+import {
+  ArrowRight,
+  BatteryLow,
+  Briefcase,
+  Check,
+  Clock,
+  GraduationCap,
+  HeartCrack,
+  Mail,
+  MapPin,
+  Menu,
+  MessageCircle,
+  Monitor,
+  Repeat,
+  Sparkles,
+  Undo2,
+  Waves,
+  Wind,
+  X,
+  type LucideIcon,
+} from 'lucide-react';
+
+/** Registro explícito: só os ícones usados entram no bundle. */
+export const icons = {
+  'arrow-right': ArrowRight,
+  'battery-low': BatteryLow,
+  briefcase: Briefcase,
+  check: Check,
+  clock: Clock,
+  'graduation-cap': GraduationCap,
+  'heart-crack': HeartCrack,
+  mail: Mail,
+  'map-pin': MapPin,
+  menu: Menu,
+  'message-circle': MessageCircle,
+  monitor: Monitor,
+  repeat: Repeat,
+  sparkles: Sparkles,
+  undo: Undo2,
+  waves: Waves,
+  wind: Wind,
+  x: X,
+} satisfies Record<string, LucideIcon>;
+
+export type IconName = keyof typeof icons;

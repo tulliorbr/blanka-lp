@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blankafinoketti.com.br/sitemap.xml

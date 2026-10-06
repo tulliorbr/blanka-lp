@@ -1,0 +1,122 @@
+/* Design tokens — ver specs/03-design-system.md */
+@theme {
+  /* Base */
+  --color-cream: #fff7ee;
+  --color-paper: #ffffff;
+  --color-ink: #2a1e3f;
+  --color-ink-soft: #5b4e70;
+
+  /* Tons de marca: texto sobre eles é sempre ink (contraste ≥ 4.5:1) */
+  --color-coral: #ff7a5c;
+  --color-coral-soft: #ffe2d9;
+  --color-coral-deep: #e85f41;
+  --color-lilac: #b79cff;
+  --color-lilac-soft: #eee7ff;
+  --color-lilac-deep: #9a7bf0;
+  --color-sun: #ffc845;
+  --color-sun-soft: #fff1cc;
+  --color-sun-deep: #f0ae16;
+  --color-sky: #7cc6fe;
+  --color-sky-soft: #e0f1ff;
+  --color-sky-deep: #4fa9ee;
+  --color-rose: #ff9ec7;
+  --color-rose-soft: #ffe4f0;
+  --color-rose-deep: #f27aad;
+  --color-mint: #8fd9b6;
+  --color-mint-soft: #ddf5e9;
+  --color-mint-deep: #5fc293;
+
+  /* Tipografia */
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-display: clamp(2.5rem, 5.2vw + 1rem, 4.75rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.02em;
+  --text-h2: clamp(2rem, 4.5vw + 0.75rem, 3.5rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: clamp(1.25rem, 1.5vw + 0.9rem, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-lead: clamp(1.125rem, 0.8vw + 0.95rem, 1.375rem);
+  --text-lead--line-height: 1.55;
+
+  /* Breakpoints mobile-first */
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  /* Raios */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+
+  /* Animações CSS */
+  --animate-blob: blob-morph 14s ease-in-out infinite;
+  --animate-blob-shape: blob-shape 16s ease-in-out infinite;
+  --animate-drift: drift 18s ease-in-out infinite;
+  --animate-gradient: gradient-shift 12s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+
+  @keyframes blob-morph {
+    0%,
+    100% {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      transform: rotate(0deg) scale(1);
+    }
+    33% {
+      border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+      transform: rotate(60deg) scale(1.04);
+    }
+    66% {
+      border-radius: 50% 50% 35% 65% / 35% 55% 45% 65%;
+      transform: rotate(-30deg) scale(0.98);
+    }
+  }
+
+  /* Só a forma (sem girar) — usado em máscaras de foto. */
+  @keyframes blob-shape {
+    0%,
+    100% {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+    33% {
+      border-radius: 40% 60% 60% 40% / 50% 60% 40% 50%;
+    }
+    66% {
+      border-radius: 50% 50% 35% 65% / 35% 55% 45% 65%;
+    }
+  }
+
+  /* Só transform: roda no compositor, sem repintar (barato no celular). */
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(6%, -5%, 0) scale(1.08);
+    }
+  }
+
+  @keyframes gradient-shift {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-rose) 70%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 0 10px transparent;
+    }
+  }
+}

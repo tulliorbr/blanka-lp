@@ -1,0 +1,56 @@
+# Blanka Finoketti · Landing page
+
+Landing page da psicóloga Blanka Finoketti: React 19 + TypeScript + Vite, Tailwind CSS v4, Motion e React Three Fiber.
+Especificação completa em [`docs/specs`](docs/specs/README.md) (conteúdo original: `docs/LP Blanka.pdf`).
+
+## Comandos
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Typecheck + build de produção em `dist/` |
+| `npm run preview` | Serve o build |
+| `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
+| `npm test` | Testes unitários (Vitest) |
+| `npm run e2e` | Testes e2e no celular e desktop (Playwright, inclui axe) |
+| `npm run storybook` | Catálogo de componentes em http://localhost:6006 |
+| `npx vite build --mode analyze` | Gera `dist/stats.html` com o tamanho dos bundles |
+
+Na primeira vez, para o e2e: `npx playwright install chromium`.
+
+## Arquitetura
+
+```
+src/
+  content/   texto da página (fonte única, tipado) — edite aqui, não no JSX
+  sections/  uma pasta por seção; só compõem patterns/ui
+  patterns/  composições reutilizáveis (PainCard, Timeline, SignsChecklist…)
+  ui/        átomos sem conhecimento de conteúdo (Button, Pill, Card…)
+  motion/    primitivas de animação (Reveal, SplitText, ScrollWords, TiltCard…)
+  three/     3D: Scene3DProvider/Slot (bundle principal) + Scene3DRoot e cenas (chunk lazy)
+  layout/    Header, MobileMenu, Footer, StickyCtaBar, ScrollProgress
+  hooks/ lib/ styles/
+```
+
+Dependências só descem: `sections → patterns → ui/motion/three → hooks/lib`.
+
+### 3D
+
+- Um único `<Canvas>` fixo; cada `<Scene3DSlot>` marca no DOM onde uma cena aparece (drei `<View track>`).
+- three.js fica num chunk separado, carregado depois do `load` da página em tempo ocioso.
+- `useDeviceTier` decide: movimento reduzido → blob estático; sem WebGL/economia de dados/aparelho fraco → blob CSS animado; celular → 3D leve; desktop → 3D completo.
+- O loop de render pausa quando nenhuma cena está visível.
+
+## Antes de publicar (pendências)
+
+Preencher em `src/content/site.ts` (em dev aparece um aviso no console enquanto forem placeholders):
+
+- [x] **CRP** (07/44873)
+- [x] **WhatsApp** ((55) 9 9666-2726 — ou trocar `booking` para `{ kind: 'url', href }` se usar agenda online)
+- [ ] Instagram / e-mail (opcionais — só aparecem no rodapé se preenchidos)
+- [x] Foto (original em `assets/photos/blanka.jpeg`; para trocar, substitua o arquivo e rode `npm run images`)
+- [ ] Aprovar textos marcados `[PROPOSTA]` em `src/content/hero.ts` e `finalCta.ts`
+- [ ] Domínio definitivo em `index.html`, `public/robots.txt`, `public/sitemap.xml` e `site.url`
+- [ ] Imagem de compartilhamento `public/og-image.png` (1200×630)
+- [ ] Ativar o Plausible no `index.html` quando o domínio estiver no ar
+- [ ] Checklist ético do CFP em `docs/specs/07-seo-etica-lgpd.md`
