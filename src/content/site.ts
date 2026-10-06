@@ -24,7 +24,7 @@ export const site = {
   crp: 'CRP 07/44873',
   phoneDisplay: '(55) 9 9666-2726',
   city: 'Santa Cruz do Sul/RS',
-  url: 'https://blankafinoketti.com.br',
+  url: 'https://blankapsico.com',
   instagram: undefined as string | undefined,
   email: undefined as string | undefined,
   ctaLabel: 'Agendar primeira consulta',

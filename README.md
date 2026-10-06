@@ -22,7 +22,7 @@ Na primeira vez, para o e2e: `npx playwright install chromium`.
 
 - **HTML pré-renderizado** no build (`src/entry-server.tsx` + `scripts/prerender.mjs`): buscadores e assistentes de IA que não executam JavaScript leem a página inteira; o navegador só hidrata.
 - **`seo.plugin.ts`** gera, a partir de `src/content` e `src/seo`: meta tags, Open Graph/Twitter, JSON-LD (WebSite, WebPage, Person, MedicalBusiness com serviços, FAQPage), `robots.txt` (robôs de IA liberados), `sitemap.xml`, `llms.txt` e `site.webmanifest`.
-- URL pública: variável `VITE_SITE_URL` (padrão `https://blankafinoketti.com.br`).
+- URL pública: variável `VITE_SITE_URL` (padrão `https://blankapsico.com`).
 
 ## Arquitetura
 

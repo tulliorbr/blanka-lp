@@ -146,4 +146,4 @@ Cada CTA envia um evento `cta_click` com `location` (`hero`, `pains`, `signs`, `
 | Endereço do consultório (mostrar ou não?) | Não |
 | Cadastro e-Psi (atendimento online) — confirmar | Recomendado |
 | Logo / monograma, se existir | Não (usar wordmark tipográfico) |
-| Domínio (ex.: blankafinoketti.com.br) | Para deploy final |
+| Domínio (ex.: blankapsico.com) | Para deploy final |

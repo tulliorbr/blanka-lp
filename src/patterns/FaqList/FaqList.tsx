@@ -50,11 +50,21 @@ function FaqRow({ item, open, onToggle }: { item: FaqItem; open: boolean; onTogg
           {item.question}
           <m.span
             aria-hidden="true"
-            className="bg-lilac text-ink grid size-8 shrink-0 place-items-center rounded-full text-xl leading-none"
+            className="bg-lilac text-ink grid size-8 shrink-0 place-items-center rounded-full"
             animate={{ rotate: open ? 45 : 0 }}
             transition={spring.bouncy}
           >
-            +
+            {/* SVG em vez do caractere "+": a fonte deslocava o sinal para baixo do centro. */}
+            <svg
+              viewBox="0 0 24 24"
+              className="size-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </m.span>
         </button>
       </h3>
