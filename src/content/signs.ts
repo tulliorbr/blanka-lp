@@ -1,4 +1,4 @@
-import type { Sign } from './types';
+import type { Sign } from './types.ts';
 
 const items: Sign[] = [
   {

@@ -18,6 +18,12 @@ Especificação completa em [`docs/specs`](docs/specs/README.md) (conteúdo orig
 
 Na primeira vez, para o e2e: `npx playwright install chromium`.
 
+## SEO e AEO
+
+- **HTML pré-renderizado** no build (`src/entry-server.tsx` + `scripts/prerender.mjs`): buscadores e assistentes de IA que não executam JavaScript leem a página inteira; o navegador só hidrata.
+- **`seo.plugin.ts`** gera, a partir de `src/content` e `src/seo`: meta tags, Open Graph/Twitter, JSON-LD (WebSite, WebPage, Person, MedicalBusiness com serviços, FAQPage), `robots.txt` (robôs de IA liberados), `sitemap.xml`, `llms.txt` e `site.webmanifest`.
+- URL pública: variável `VITE_SITE_URL` (padrão `https://blankafinoketti.com.br`).
+
 ## Arquitetura
 
 ```
@@ -50,7 +56,9 @@ Preencher em `src/content/site.ts` (em dev aparece um aviso no console enquanto 
 - [ ] Instagram / e-mail (opcionais — só aparecem no rodapé se preenchidos)
 - [x] Foto (original em `assets/photos/blanka.jpeg`; para trocar, substitua o arquivo e rode `npm run images`)
 - [ ] Aprovar textos marcados `[PROPOSTA]` em `src/content/hero.ts` e `finalCta.ts`
-- [ ] Domínio definitivo em `index.html`, `public/robots.txt`, `public/sitemap.xml` e `site.url`
-- [ ] Imagem de compartilhamento `public/og-image.png` (1200×630)
+- [ ] Domínio definitivo: definir `VITE_SITE_URL` na hospedagem (canonical, Open Graph, sitemap, robots e llms.txt são gerados com ela)
+- [x] Imagem de compartilhamento `public/og-image.jpg` e ícones (`npm run images` regenera)
+- [ ] Aprovar as Perguntas frequentes (`src/content/faq.ts`, marcadas [PROPOSTA])
+- [ ] Depois de publicar: Google Search Console e Bing Webmaster Tools (enviar `/sitemap.xml`) e perfil no Google Empresas
 - [x] Google Analytics 4 (`G-HYM64H7RVD`) com aviso de cookies; configurar o painel do GA (ver `docs/specs/07-seo-etica-lgpd.md`)
 - [ ] Checklist ético do CFP em `docs/specs/07-seo-etica-lgpd.md`

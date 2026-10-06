@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useSyncExternalStore } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { hasWebGL } from '@/lib/webgl';
 
@@ -28,7 +28,21 @@ export function detectTier(reducedMotion: boolean): DeviceTier {
   return 'high';
 }
 
+const cache = new Map<boolean, DeviceTier>();
+const noopSubscribe = () => () => {};
+
+/**
+ * No HTML pré-renderizado (e na hidratação) é sempre 'low', igual nos dois lados;
+ * em seguida o navegador troca para o tier real. Evita divergência na hidratação.
+ */
 export function useDeviceTier(): DeviceTier {
   const reduced = useReducedMotion() ?? false;
-  return useMemo(() => detectTier(reduced), [reduced]);
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => {
+      if (!cache.has(reduced)) cache.set(reduced, detectTier(reduced));
+      return cache.get(reduced)!;
+    },
+    () => 'low',
+  );
 }

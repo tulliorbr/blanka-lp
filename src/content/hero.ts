@@ -1,4 +1,4 @@
-import type { ChipContent } from './types';
+import type { ChipContent } from './types.ts';
 
 // [PROPOSTA] O PDF não tem Hero. Aguardando aprovação da Blanka (opção A das specs).
 const chips: ChipContent[] = [

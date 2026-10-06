@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc -b --noEmit",
@@ -15,7 +15,7 @@
     "e2e": "playwright test",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "images": "node scripts/optimize-photo.mjs"
+    "images": "node scripts/optimize-photo.mjs && node scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",

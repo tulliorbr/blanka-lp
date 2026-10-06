@@ -1,4 +1,4 @@
-import type { PainPoint } from './types';
+import type { PainPoint } from './types.ts';
 
 const items: PainPoint[] = [
   {

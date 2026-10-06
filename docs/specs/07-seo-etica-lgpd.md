@@ -1,16 +1,19 @@
 # 07 · SEO, ética profissional (CFP) e LGPD
 
-## SEO
+## SEO e AEO
 
-Meta tags estáticas no `index.html` (não dependem de JS — importantes para pré-visualização no WhatsApp/Instagram):
+Tudo gerado a partir do conteúdo (fonte única) por `seo.plugin.ts` + `src/seo/`:
 
-- `<title>`: **Blanka Finoketti · Psicóloga em Santa Cruz do Sul e online | Terapia do Esquema**
-- `meta description` (≤ 155 caracteres): "Psicoterapia com acolhimento e escuta genuína. Atendimento online e presencial em Santa Cruz do Sul/RS. Agende sua primeira consulta."
-- Open Graph + Twitter Card com `og-image.jpg` (1200×630, colorido, com nome e foto).
-- `link rel="canonical"`, `robots.txt`, `sitemap.xml`.
-- **JSON-LD** `Psychologist` (schema.org, subtipo de `MedicalBusiness`) com nome, cidade, `areaServed`, `telephone`, `sameAs` (Instagram), `availableService` (online/presencial).
-- Palavras-chave naturais no texto: psicóloga Santa Cruz do Sul, terapia online, Terapia do Esquema, burnout, ansiedade.
-- Hierarquia de títulos correta (h1 no Hero, h2 por seção).
+- **Pré-renderização**: o build injeta o HTML completo da página em `dist/index.html` (robôs de IA como GPTBot, ClaudeBot e PerplexityBot não executam JS).
+- `<title>` (≤ 60): **Psicóloga em Santa Cruz do Sul e online | Blanka Finoketti**; `description` (≤ 155); `robots` com `max-image-preview:large`; canonical; `hreflang` pt-BR; `geo.region` BR-RS.
+- Open Graph + Twitter Card com `og-image.jpg` (1200×630, 57 KB, gerada por `scripts/generate-icons.mjs`).
+- **JSON-LD**: WebSite, WebPage, ImageObject, Person (UNISC, CRP, áreas), MedicalBusiness (endereço da cidade, telefone, serviços online/presencial/Terapia do Esquema), FAQPage.
+- **Perguntas frequentes** visíveis na página (`src/content/faq.ts`, [PROPOSTA]) — respostas sempre no HTML, mesmo recolhidas.
+- `robots.txt` libera explicitamente robôs de busca e de IA; `sitemap.xml` com `lastmod` e imagem; `/llms.txt` (llmstxt.org) com o resumo da página para assistentes.
+- Ícones: favicon SVG + PNG 48px (exigência do Google), apple-touch-icon, manifest com ícones 192/512/maskable.
+- HTML semântico: um `h1`, `h2` por seção, `h3` nas perguntas, contato em `<address>`.
+
+Fora do código (depois de publicar): Google Search Console e Bing Webmaster Tools (enviar o sitemap) e **Perfil da Empresa no Google** (o fator mais forte de busca local).
 
 ## Ética profissional — Código de Ética do Psicólogo / CFP
 

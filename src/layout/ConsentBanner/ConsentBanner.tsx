@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import { site } from '@/content/site';
 import { disableGoogleAnalytics, loadGoogleAnalytics } from '@/lib/analytics';
+import { useIsClient } from '@/hooks/useIsClient';
 import { setConsent, useConsent } from '@/lib/consent';
 import { Container } from '@/ui/Container';
 
@@ -11,6 +12,8 @@ import { Container } from '@/ui/Container';
  */
 export function ConsentBanner() {
   const consent = useConsent();
+  // Só no navegador: o texto do aviso não entra no HTML pré-renderizado (que buscadores e IAs leem).
+  const isClient = useIsClient();
   const wasGranted = useRef(false);
 
   useEffect(() => {
@@ -25,7 +28,7 @@ export function ConsentBanner() {
 
   return (
     <AnimatePresence>
-      {consent === null && (
+      {isClient && consent === null && (
         <m.section
           aria-labelledby="consent-title"
           className="pb-safe fixed inset-x-0 bottom-0 z-[48] px-3 pt-3 sm:px-4"

@@ -1,4 +1,4 @@
-import type { ChipContent, Step } from './types';
+import type { ChipContent, Step } from './types.ts';
 
 const chips: ChipContent[] = [
   { icon: 'monitor', label: 'Online', tone: 'sky' },

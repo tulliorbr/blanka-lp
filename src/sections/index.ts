@@ -5,3 +5,4 @@ export { HowItWorks } from './HowItWorks/HowItWorks';
 export { Education } from './Education/Education';
 export { Signs } from './Signs/Signs';
 export { FinalCta } from './FinalCta/FinalCta';
+export { Faq } from './Faq/Faq';

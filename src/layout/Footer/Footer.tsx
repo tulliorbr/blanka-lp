@@ -7,7 +7,11 @@ import { Icon } from '@/ui/Icon';
 export function Footer() {
   const year = new Date().getFullYear();
   const contacts = [
-    { icon: 'message-circle' as const, label: 'WhatsApp', href: bookingHref(site.booking) },
+    {
+      icon: 'message-circle' as const,
+      label: `WhatsApp ${site.phoneDisplay}`,
+      href: bookingHref(site.booking),
+    },
     site.instagram && { icon: 'sparkles' as const, label: 'Instagram', href: site.instagram },
     site.email && { icon: 'mail' as const, label: site.email, href: `mailto:${site.email}` },
   ].filter((c) => !!c);
@@ -41,25 +45,27 @@ export function Footer() {
             </ul>
           </nav>
 
-          <ul className="flex flex-col gap-1">
-            {contacts.map((c) => (
-              <li key={c.label}>
-                <a
-                  href={c.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group text-cream/80 hover:text-sun inline-flex min-h-10 items-center gap-2 transition-colors"
-                >
-                  <Icon
-                    name={c.icon}
-                    size={18}
-                    className="transition-transform group-hover:-rotate-12"
-                  />
-                  {c.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <address className="not-italic">
+            <ul className="flex flex-col gap-1">
+              {contacts.map((c) => (
+                <li key={c.label}>
+                  <a
+                    href={c.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group text-cream/80 hover:text-sun inline-flex min-h-10 items-center gap-2 transition-colors"
+                  >
+                    <Icon
+                      name={c.icon}
+                      size={18}
+                      className="transition-transform group-hover:-rotate-12"
+                    />
+                    {c.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </address>
         </div>
 
         <div className="border-cream/15 text-cream/70 flex flex-col gap-3 border-t pt-8 text-sm">

@@ -1,4 +1,4 @@
-import type { ColorTone } from './types';
+import type { ColorTone } from './types.ts';
 
 const values: { label: string; tone: ColorTone }[] = [
   { label: 'afeto', tone: 'rose' },

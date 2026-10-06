@@ -1,4 +1,4 @@
-import type { BookingConfig, NavItem } from './types';
+import type { BookingConfig, NavItem } from './types.ts';
 
 /**
  * TODO(Blanka): preencher Instagram e e-mail (opcionais) antes do lançamento.
@@ -15,12 +15,14 @@ const nav: NavItem[] = [
   { label: 'Atendimento', href: '#atendimento' },
   { label: 'Formação', href: '#formacao' },
   { label: 'Quando buscar', href: '#quando-buscar' },
+  { label: 'Dúvidas', href: '#perguntas' },
 ];
 
 export const site = {
   name: 'Blanka Finoketti',
   role: 'Psicóloga',
   crp: 'CRP 07/44873',
+  phoneDisplay: '(55) 9 9666-2726',
   city: 'Santa Cruz do Sul/RS',
   url: 'https://blankafinoketti.com.br',
   instagram: undefined as string | undefined,

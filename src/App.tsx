@@ -1,6 +1,6 @@
 import { LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import { Layout } from '@/layout/Layout';
-import { About, Education, FinalCta, Hero, HowItWorks, Pains, Signs } from '@/sections';
+import { About, Education, Faq, FinalCta, Hero, HowItWorks, Pains, Signs } from '@/sections';
 import { Scene3DProvider } from '@/three/Scene3DProvider';
 
 export function App() {
@@ -15,6 +15,7 @@ export function App() {
             <HowItWorks />
             <Education />
             <Signs />
+            <Faq />
             <FinalCta />
           </Layout>
         </Scene3DProvider>
