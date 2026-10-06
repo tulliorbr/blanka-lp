@@ -23,6 +23,11 @@ export const seo = {
   photo: { path: '/images/blanka.jpg', width: 800, height: 800 },
   ogImage: { path: '/og-image.jpg', width: 1200, height: 630, alt: 'Blanka Finoketti, psicóloga' },
   /** Temas que a Blanka trabalha (para "knowsAbout" e palavras-chave naturais). */
+  /** Verificação de propriedade (Google Search Console e Bing Webmaster Tools). */
+  verification: {
+    google: 'gNXFj9E9mPHznjPXvKzltBFdT9RzsS-O4CpCmNzo4jU',
+    bing: 'B26B5205A37732B6A96DAED537B081F6',
+  },
   topics: [
     'Psicoterapia',
     'Terapia do Esquema',

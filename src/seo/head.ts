@@ -25,6 +25,8 @@ export function renderHead(siteUrl: string, dateModified: string) {
     meta('name', 'geo.region', seo.region),
     meta('name', 'geo.placename', seo.placename),
     meta('name', 'format-detection', 'telephone=no'),
+    meta('name', 'google-site-verification', seo.verification.google),
+    meta('name', 'msvalidate.01', seo.verification.bing),
     `<link rel="canonical" href="${url}" />`,
     `<link rel="alternate" hreflang="${seo.language}" href="${url}" />`,
     `<link rel="alternate" hreflang="x-default" href="${url}" />`,
