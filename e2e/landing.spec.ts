@@ -76,7 +76,7 @@ test('barra de CTA fixa aparece após o Hero e some no bloco final', async ({ pa
   await expect(bar).toHaveCount(0);
 });
 
-test('com movimento reduzido nenhum canvas WebGL é criado', async ({ browser }) => {
+test('com movimento reduzido nenhum canvas WebGL é criado @webgl', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('http://localhost:4173/');
@@ -86,7 +86,7 @@ test('com movimento reduzido nenhum canvas WebGL é criado', async ({ browser })
   await context.close();
 });
 
-test('3D é carregado depois da página (um único canvas)', async ({ page }) => {
+test('3D é carregado depois da página (um único canvas) @webgl', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('canvas')).toHaveCount(1, { timeout: 10_000 });
 });

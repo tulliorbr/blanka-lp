@@ -10,10 +10,26 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'mobile', use: { ...devices['iPhone 13'], browserName: 'chromium' } },
+    {
+      name: 'mobile',
+      grepInvert: /@webgl/,
+      use: { ...devices['iPhone 13'], browserName: 'chromium' },
+    },
     {
       name: 'desktop',
+      grepInvert: /@webgl/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
+    },
+    {
+      // Testes do 3D. Servidores de CI não têm GPU, então liga o WebGL por software
+      // só aqui (renderizar 3D na CPU em todos os testes deixaria a suíte lenta).
+      name: 'webgl',
+      grep: /@webgl/,
+      use: {
+        ...devices['iPhone 13'],
+        browserName: 'chromium',
+        launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
+      },
     },
   ],
   webServer: {
