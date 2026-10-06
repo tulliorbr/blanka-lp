@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const isMobile = (name: string) => name === 'mobile';
 
@@ -86,9 +86,29 @@ test('com movimento reduzido nenhum canvas WebGL é criado @webgl', async ({ bro
   await context.close();
 });
 
+/** Fixa o hardware que a página enxerga (useDeviceTier), independente da máquina do teste. */
+async function simulateHardware(page: Page, cores: number, memoryGb: number) {
+  await page.addInitScript(
+    ([c, m]) => {
+      Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => c });
+      Object.defineProperty(navigator, 'deviceMemory', { get: () => m });
+    },
+    [cores, memoryGb],
+  );
+}
+
 test('3D é carregado depois da página (um único canvas) @webgl', async ({ page }) => {
+  await simulateHardware(page, 8, 8);
   await page.goto('/');
   await expect(page.locator('canvas')).toHaveCount(1, { timeout: 10_000 });
+});
+
+test('aparelho fraco recebe o fallback em CSS, sem WebGL @webgl', async ({ page }) => {
+  await simulateHardware(page, 2, 2);
+  await page.goto('/');
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(3000);
+  await expect(page.locator('canvas')).toHaveCount(0);
 });
 
 test('sem violações de acessibilidade (axe)', async ({ page }) => {
