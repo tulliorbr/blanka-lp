@@ -2,6 +2,13 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 const isMobile = (name: string) => name === 'mobile';
+const CONSENT_KEY = 'blanka-consent-v1';
+
+// Nestes testes a escolha de cookies já foi feita ("recusar"), para o aviso não
+// cobrir a página. O fluxo do aviso em si está em consent.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript((key) => localStorage.setItem(key, 'denied'), CONSENT_KEY);
+});
 
 test('carrega com h1 visível e sem erros no console', async ({ page }) => {
   const errors: string[] = [];
@@ -61,8 +68,12 @@ test('checklist mostra mensagens e não grava nada', async ({ page }) => {
   await boxes.nth(2).click();
   await expect(page.getByText('Você não precisa lidar com isso sozinho(a)')).toBeVisible();
   await expect(boxes.nth(0)).toHaveAttribute('aria-checked', 'true');
-  const stored = await page.evaluate(() => localStorage.length + sessionStorage.length);
-  expect(stored).toBe(0);
+  // Só a escolha de cookies fica guardada; nada sobre os sinais.
+  const stored = await page.evaluate(() => [
+    ...Object.keys(localStorage),
+    ...Object.keys(sessionStorage),
+  ]);
+  expect(stored).toEqual([CONSENT_KEY]);
 });
 
 test('barra de CTA fixa aparece após o Hero e some no bloco final', async ({ page }, info) => {

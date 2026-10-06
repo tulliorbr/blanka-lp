@@ -33,7 +33,7 @@ export function CtaButton({
         rel="noopener noreferrer"
         size={size}
         trailing={<Icon name="arrow-right" size={18} />}
-        onClick={() => track('cta_click', { location })}
+        onClick={() => track('whatsapp_click', { cta_location: location })}
         data-cta={location}
         className={cn(fullWidthOnMobile && 'w-full sm:w-auto', className)}
         {...props}

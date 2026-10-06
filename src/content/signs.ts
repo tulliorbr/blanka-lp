@@ -30,7 +30,7 @@ export const signs = {
   intro:
     'Não existe um momento "certo" ou "grave o suficiente". Mas alguns sinais podem indicar que é hora de pedir ajuda:',
   helper:
-    'Toque nos sinais que fazem sentido para você. Nada é salvo nem enviado. É só para você e não é um diagnóstico.',
+    'Toque nos sinais que fazem sentido para você. Suas respostas não são salvas. É só para você e não é um diagnóstico.',
   items,
   feedback: {
     few: 'Se algo aqui ressoou em você, conversar pode ajudar.',

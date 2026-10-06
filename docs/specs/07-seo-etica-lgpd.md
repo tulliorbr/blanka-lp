@@ -28,16 +28,19 @@ Requisitos que **devem ser validados pela Blanka** (ela é a responsável técni
 
 ## LGPD / privacidade
 
-- **Analytics sem cookies** (Plausible/Umami) → dispensa banner de consentimento. Não usar Meta Pixel / GA4 sem antes implementar consentimento.
-- O `SignsChecklist` **não coleta, salva nem envia** nada (nem em `localStorage`).
+- **Google Analytics 4** (`G-HYM64H7RVD`), escolhido pela Blanka. Como usa cookies, só é carregado **depois do consentimento**: aviso de cookies (`layout/ConsentBanner`) com Aceitar/Recusar; a escolha fica em `localStorage` (`blanka-consent-v1`).
+- Recusou → o GA nunca é carregado. Retirou o consentimento depois → `ga-disable` + remoção dos cookies `_ga`. Link **Preferências de cookies** no rodapé reabre o aviso.
+- A tag do GA **não** fica no `index.html`; é inserida por `src/lib/analytics.ts`. Em dev nada é enviado (`VITE_ANALYTICS_IN_DEV=true` para testar).
+- O `SignsChecklist` **não salva** as respostas; o analytics recebe só **quantos** sinais foram marcados, nunca quais (dado de saúde é sensível pela LGPD).
 - Nenhum formulário na v1; o contato acontece pelo WhatsApp. Se um formulário for adicionado no futuro: consentimento explícito, finalidade declarada, política de privacidade.
-- Página/modal curto de **Política de Privacidade** no rodapé descrevendo o analytics usado.
 
-## Eventos de analytics
+## Eventos de analytics (GA4)
 
-| Evento | Props |
-|---|---|
-| `cta_click` | `location` |
-| `section_view` | `section` (disparado uma vez por seção) |
-| `signs_checked` | `count` (só o número, nunca quais itens) |
-| `menu_open` | — |
+| Evento | Parâmetros | Para quê |
+|---|---|---|
+| (automático) `page_view`, `user_engagement`, `scroll` | — | visitantes, tempo médio de engajamento, rolagem |
+| `whatsapp_click` | `cta_location` (hero, pains, signs, final, header, menu, sticky-mobile) | cliques no WhatsApp e de onde vieram |
+| `section_view` | `section_id` | até onde as pessoas leem |
+| `signs_start` | — | quantas pessoas usam as perguntas |
+| `signs_checked` | `signs_count` | quantos sinais marcam (nunca quais) |
+| `menu_open` | — | uso do menu mobile |

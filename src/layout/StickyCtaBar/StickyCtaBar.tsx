@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, m, useMotionValueEvent, useScroll } from 'motion/react';
+import { useConsent } from '@/lib/consent';
 import { CtaButton } from '@/ui/CtaButton';
 
 /** Só no celular: CTA fixo no rodapé depois do Hero; some quando o bloco final aparece. */
@@ -20,7 +21,9 @@ export function StickyCtaBar({ hideWhenVisibleId = 'contato' }: { hideWhenVisibl
     return () => observer.disconnect();
   }, [hideWhenVisibleId]);
 
-  const visible = pastHero && !endVisible;
+  // Enquanto o aviso de cookies está aberto, ele ocupa o rodapé da tela.
+  const consentPending = useConsent() === null;
+  const visible = pastHero && !endVisible && !consentPending;
 
   return (
     <AnimatePresence>

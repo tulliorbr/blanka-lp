@@ -1,5 +1,6 @@
 import { site } from '@/content/site';
 import { bookingHref } from '@/lib/booking';
+import { setConsent } from '@/lib/consent';
 import { Container } from '@/ui/Container';
 import { Icon } from '@/ui/Icon';
 
@@ -63,6 +64,15 @@ export function Footer() {
 
         <div className="border-cream/15 text-cream/70 flex flex-col gap-3 border-t pt-8 text-sm">
           <p>{site.privacyNotice}</p>
+          <p>
+            <button
+              type="button"
+              onClick={() => setConsent(null)}
+              className="hover:text-sun min-h-10 underline underline-offset-2 transition-colors"
+            >
+              {site.consent.manage}
+            </button>
+          </p>
           <p>
             © {year} {site.name} · {site.crp}
           </p>

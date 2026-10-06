@@ -40,7 +40,7 @@ export function Section({
   const seen = useInView(ref, { once: true, amount: 0.3 });
 
   useEffect(() => {
-    if (seen) track('section_view', { section: id });
+    if (seen) track('section_view', { section_id: id });
   }, [seen, id]);
 
   return (

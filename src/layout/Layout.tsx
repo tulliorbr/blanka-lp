@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ConsentBanner } from './ConsentBanner';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { ScrollProgress } from './ScrollProgress';
@@ -16,6 +17,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <main id="conteudo">{children}</main>
       <Footer />
       <StickyCtaBar />
+      <ConsentBanner />
     </>
   );
 }

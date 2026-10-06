@@ -29,6 +29,16 @@ export const site = {
   ctaShortLabel: 'Agendar',
   booking,
   nav,
+  analytics: {
+    gaMeasurementId: 'G-HYM64H7RVD',
+  },
+  consent: {
+    title: 'Cookies e privacidade',
+    text: 'Usamos cookies do Google Analytics para entender, de forma anônima, como o site é usado: visitas, tempo de leitura e cliques. Suas respostas às perguntas da página nunca são coletadas.',
+    accept: 'Aceitar',
+    reject: 'Recusar',
+    manage: 'Preferências de cookies',
+  },
   privacyNotice:
-    'Este site usa apenas estatísticas de acesso anônimas, sem cookies. Nenhuma informação pessoal é coletada.',
+    'Com o seu consentimento, este site usa o Google Analytics para medir visitas de forma anônima e agregada. Nenhuma resposta às perguntas da página é coletada.',
 };

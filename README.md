@@ -52,5 +52,5 @@ Preencher em `src/content/site.ts` (em dev aparece um aviso no console enquanto 
 - [ ] Aprovar textos marcados `[PROPOSTA]` em `src/content/hero.ts` e `finalCta.ts`
 - [ ] Domínio definitivo em `index.html`, `public/robots.txt`, `public/sitemap.xml` e `site.url`
 - [ ] Imagem de compartilhamento `public/og-image.png` (1200×630)
-- [ ] Ativar o Plausible no `index.html` quando o domínio estiver no ar
+- [x] Google Analytics 4 (`G-HYM64H7RVD`) com aviso de cookies; configurar o painel do GA (ver `docs/specs/07-seo-etica-lgpd.md`)
 - [ ] Checklist ético do CFP em `docs/specs/07-seo-etica-lgpd.md`

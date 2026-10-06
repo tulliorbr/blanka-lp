@@ -14,7 +14,7 @@
 | Componentes isolados | **Storybook** | Desenvolver e revisar cada componente fora da página |
 | Testes | **Vitest + Testing Library**; **Playwright** (e2e + screenshots mobile) | |
 | Qualidade | ESLint (flat config) + Prettier + `tsc --noEmit` no CI | |
-| Analytics | **Plausible** ou **Umami** (sem cookies) | Evita banner de cookies (LGPD) |
+| Analytics | **Google Analytics 4** com aviso de consentimento | Escolha da Blanka; só carrega após o aceite (LGPD) |
 | Deploy | **Vercel** ou **Netlify** (estático) | Preview por PR |
 
 Gerenciador de pacotes: **npm** (pnpm não estava disponível no ambiente). Node 24 (`.nvmrc`).
@@ -98,7 +98,7 @@ blanka-lp/
 │  │  ├─ useActiveSection.ts  useScrollDirection.ts  useIdle.ts
 │  ├─ lib/
 │  │  ├─ booking.ts      # monta URL do WhatsApp/agenda a partir de site.ts
-│  │  ├─ analytics.ts    # track('cta_click', { location })
+│  │  ├─ analytics.ts    # GA4 após consentimento; track('whatsapp_click', { cta_location })
 │  │  ├─ cn.ts
 │  │  └─ webgl.ts        # detecção de suporte WebGL
 │  └─ styles/

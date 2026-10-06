@@ -29,6 +29,6 @@ Acolhedor, humano, sem jargão, sem alarmismo. Fala em 2ª pessoa ("você"). Nad
 
 ## Escopo
 
-**Dentro:** página única (one-page) com âncoras; CTA para WhatsApp (ou link de agenda); cenas 3D; animações; SEO; analytics sem cookies; deploy estático.
+**Dentro:** página única (one-page) com âncoras; CTA para WhatsApp (ou link de agenda); cenas 3D; animações; SEO; analytics (GA4 com consentimento); deploy estático.
 
 **Fora (por enquanto):** blog, área do paciente, agendamento integrado com pagamento, CMS, múltiplos idiomas. A arquitetura de `content/` deve permitir plugar um CMS depois sem refatorar componentes.

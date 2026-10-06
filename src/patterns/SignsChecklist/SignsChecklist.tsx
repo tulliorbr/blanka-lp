@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import type { Sign } from '@/content/types';
 import { track } from '@/lib/analytics';
@@ -17,11 +17,12 @@ export interface SignsChecklistProps {
 }
 
 /**
- * Lista interativa de sinais. Nada é salvo nem enviado:
- * o analytics recebe só a quantidade, nunca quais itens.
+ * Lista interativa de sinais. As respostas não são salvas:
+ * o analytics recebe só que a pessoa usou a lista e QUANTOS sinais marcou, nunca quais.
  */
 export function SignsChecklist({ items, helper, feedback, action, onCheck }: SignsChecklistProps) {
   const [checked, setChecked] = useState<ReadonlySet<string>>(new Set());
+  const started = useRef(false);
   const level = feedbackLevel(checked.size);
 
   function toggle(id: string) {
@@ -32,7 +33,11 @@ export function SignsChecklist({ items, helper, feedback, action, onCheck }: Sig
     setChecked(next);
     if (adding) {
       onCheck?.(next.size);
-      track('signs_checked', { count: next.size });
+      if (!started.current) {
+        started.current = true;
+        track('signs_start');
+      }
+      track('signs_checked', { signs_count: next.size });
     }
   }
 
