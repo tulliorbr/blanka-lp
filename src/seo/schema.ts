@@ -8,13 +8,15 @@ import { site } from '../content/site.ts';
 
 /** Textos de SEO (título ≤ 60 e descrição ≤ 155 caracteres para não truncar no Google). */
 export const seo = {
-  title: 'Psicóloga em Santa Cruz do Sul e online | Blanka Finoketti',
+  title: 'Blanka Finoketti | Psicóloga em Santa Cruz do Sul e online',
   description:
     'Psicoterapia com acolhimento e escuta genuína, com base na Terapia do Esquema. Online ou presencial em Santa Cruz do Sul/RS. Agende sua primeira consulta.',
   ogTitle: 'Blanka Finoketti · Psicóloga',
   ogDescription:
     'Terapia do Esquema com afeto, acolhimento e escuta genuína. Online ou presencial em Santa Cruz do Sul/RS.',
-  siteName: 'Blanka Finoketti · Psicóloga',
+  /** Nome do site no Google (linha acima do título): sem símbolos, igual ao og:site_name. */
+  siteName: 'Blanka Finoketti Psicóloga',
+  siteAlternateNames: ['Blanka Psicóloga', 'Blanka Psico', 'blankapsico'],
   locale: 'pt_BR',
   language: 'pt-BR',
   region: 'BR-RS',
@@ -86,6 +88,7 @@ export function buildJsonLd(siteUrl: string, dateModified: string) {
         '@id': id('website'),
         url,
         name: seo.siteName,
+        alternateName: seo.siteAlternateNames,
         inLanguage: seo.language,
         publisher: { '@id': id('person') },
       },

@@ -1,6 +1,6 @@
 // Gera os ícones (favicon PNG, apple-touch-icon, PWA) e a imagem de compartilhamento (og-image.jpg, leve para a prévia do WhatsApp).
 // Uso: npm run images  (roda depois do optimize-photo, que gera public/images/blanka.jpg)
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 
 const CREAM = '#fff7ee';
@@ -20,6 +20,20 @@ async function paddedIcon(size, padding, file) {
 }
 
 await sharp(favicon, { density: 300 }).resize(48, 48).png().toFile('public/icons/favicon-48.png');
+await sharp(favicon, { density: 300 }).resize(96, 96).png().toFile('public/icons/favicon-96.png');
+
+// /favicon.ico (o Google e navegadores antigos procuram nesse caminho): ICO com um PNG 48x48 dentro.
+const ico48 = await sharp(favicon, { density: 300 }).resize(48, 48).png().toBuffer();
+const icoHeader = Buffer.alloc(22);
+icoHeader.writeUInt16LE(1, 2); // tipo: ícone
+icoHeader.writeUInt16LE(1, 4); // 1 imagem
+icoHeader.writeUInt8(48, 6); // largura
+icoHeader.writeUInt8(48, 7); // altura
+icoHeader.writeUInt16LE(1, 10); // planos
+icoHeader.writeUInt16LE(32, 12); // bits por pixel
+icoHeader.writeUInt32LE(ico48.length, 14);
+icoHeader.writeUInt32LE(22, 18); // posição do PNG
+writeFileSync('public/favicon.ico', Buffer.concat([icoHeader, ico48]));
 await sharp(favicon, { density: 600 }).resize(192, 192).png().toFile('public/icons/icon-192.png');
 await sharp(favicon, { density: 600 }).resize(512, 512).png().toFile('public/icons/icon-512.png');
 await paddedIcon(180, 0.1, 'public/icons/apple-touch-icon.png');
