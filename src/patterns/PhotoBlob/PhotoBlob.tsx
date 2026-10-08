@@ -41,7 +41,10 @@ export function PhotoBlob({ src, alt, initials, className }: PhotoBlobProps) {
               alt={alt}
               width={600}
               height={600}
-              sizes="(min-width: 768px) 24rem, 90vw"
+              widths={[400, 600]}
+              fullWidth={800}
+              // Exibida com no máximo 24rem (max-w-sm); no celular ~80% da tela.
+              sizes="min(24rem, 80vw)"
             />
           ) : (
             <div

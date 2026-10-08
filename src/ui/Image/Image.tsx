@@ -7,16 +7,34 @@ export interface ImageProps {
   width: number;
   height: number;
   sizes?: string;
+  /** Larguras menores geradas como `${src}-${w}.avif/.webp` (o arquivo sem sufixo é a maior). */
+  widths?: number[];
+  /** Largura do arquivo sem sufixo (padrão: width). */
+  fullWidth?: number;
   priority?: boolean;
   className?: string;
 }
 
 /** Imagem responsiva com dimensões fixas (CLS zero). */
-export function Image({ src, alt, width, height, sizes, priority, className }: ImageProps) {
+export function Image({
+  src,
+  alt,
+  width,
+  height,
+  sizes,
+  widths = [],
+  fullWidth = width,
+  priority,
+  className,
+}: ImageProps) {
+  const srcSet = (ext: string) =>
+    widths.length
+      ? [...widths.map((w) => `${src}-${w}.${ext} ${w}w`), `${src}.${ext} ${fullWidth}w`].join(', ')
+      : `${src}.${ext}`;
   return (
     <picture>
-      <source srcSet={`${src}.avif`} type="image/avif" sizes={sizes} />
-      <source srcSet={`${src}.webp`} type="image/webp" sizes={sizes} />
+      <source srcSet={srcSet('avif')} type="image/avif" sizes={sizes} />
+      <source srcSet={srcSet('webp')} type="image/webp" sizes={sizes} />
       <img
         src={`${src}.jpg`}
         alt={alt}

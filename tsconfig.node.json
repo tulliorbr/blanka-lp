@@ -14,5 +14,5 @@
     "skipLibCheck": true,
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["vite.config.ts", "seo.plugin.ts", "playwright.config.ts", "e2e"]
+  "include": ["vite.config.ts", "seo.plugin.ts", "perf.plugin.ts", "playwright.config.ts", "e2e"]
 }
