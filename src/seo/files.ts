@@ -58,7 +58,7 @@ export function sitemapXml(siteUrl: string, lastmod: string) {
 export function llmsTxt(siteUrl: string) {
   const whatsapp = `https://wa.me/${seo.phoneE164.replace('+', '')}`;
   return [
-    `# ${site.name} · ${site.role}`,
+    `# ${seo.siteName}`,
     '',
     `> ${site.name} é psicóloga (${site.crp}) formada pela UNISC, com formação em andamento em Terapia do Esquema com Ana Rizzon. Atende online e presencialmente em Santa Cruz do Sul/RS, em sessões de 50 minutos. ${hero.subtitle}`,
     '',
@@ -98,11 +98,12 @@ export function llmsTxt(siteUrl: string) {
     ...faq.items.flatMap((f) => [`### ${f.question}`, '', f.answer, '']),
     '## Contato e agendamento',
     '',
-    `- Site: ${absolute(siteUrl)}`,
-    `- WhatsApp: ${site.phoneDisplay} (${whatsapp})`,
-    `- Registro profissional: ${site.crp}`,
-    `- Local: Santa Cruz do Sul/RS e online`,
-    ...site.social.map((s) => `- ${s.label}: ${s.handle} (${s.href})`),
+    // Links em Markdown ([nome](url)): o formato do llmstxt.org, exigido pelo Lighthouse.
+    `- [Site oficial](${absolute(siteUrl)}): página com atendimento, formação e perguntas frequentes`,
+    `- [WhatsApp ${site.phoneDisplay}](${whatsapp}): agendamento da primeira consulta`,
+    ...site.social.map((s) => `- [${s.label} ${s.handle}](${s.href})`),
+    '',
+    `Registro profissional: ${site.crp}. Local: Santa Cruz do Sul/RS e online.`,
     '',
   ].join('\n');
 }

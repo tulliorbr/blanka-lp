@@ -59,7 +59,10 @@ test.describe('SEO/AEO', () => {
     const robots = await request.get('/robots.txt');
     expect(await robots.text()).toMatch(/User-agent: GPTBot[\s\S]*Sitemap: https:\/\//);
     expect(await (await request.get('/sitemap.xml')).text()).toContain('<loc>https://');
-    expect(await (await request.get('/llms.txt')).text()).toMatch(/^# Blanka Finoketti/);
+    const llms = await (await request.get('/llms.txt')).text();
+    expect(llms).toMatch(/^# Blanka Finoketti/);
+    // Lighthouse exige ao menos um link em Markdown: [nome](url).
+    expect(llms).toMatch(/\[[^\]]+\]\(https:\/\/[^)]+\)/);
     expect(JSON.parse(await (await request.get('/site.webmanifest')).text()).icons).toHaveLength(3);
     for (const path of ['/og-image.jpg', '/icons/favicon-48.png', '/icons/apple-touch-icon.png']) {
       expect((await request.get(path)).status(), path).toBe(200);
