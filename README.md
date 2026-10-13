@@ -52,7 +52,7 @@ Dependências só descem: `sections → patterns → ui/motion/three → hooks/l
 Preencher em `src/content/site.ts` (em dev aparece um aviso no console enquanto forem placeholders):
 
 - [x] **CRP** (07/44873)
-- [x] **WhatsApp** ((55) 9 9666-2726 — ou trocar `booking` para `{ kind: 'url', href }` se usar agenda online)
+- [x] **WhatsApp** ((51) 9 9666-2756 — ou trocar `booking` para `{ kind: 'url', href }` se usar agenda online)
 - [x] Redes sociais (Instagram, LinkedIn, TikTok) no rodapé e no `sameAs`; e-mail opcional ainda vazio
 - [x] Foto (original em `assets/photos/blanka.jpeg`; para trocar, substitua o arquivo e rode `npm run images`)
 - [x] Título do topo (`hero.ts`) aprovado
@@ -63,5 +63,5 @@ Preencher em `src/content/site.ts` (em dev aparece um aviso no console enquanto 
 - [x] Perguntas frequentes (`src/content/faq.ts`) aprovadas
 - [x] Google Search Console (verificado por DNS) e Bing Webmaster Tools (meta tag), com sitemap enviado
 - [x] Perfil da Empresa no Google e cadastro e-Psi com os mesmos dados (nome, CRP, telefone, site); quando existirem, incluir os links em `site.social`
-- [x] Google Analytics 4 (`G-HYM64H7RVD`) com aviso de cookies; configurar o painel do GA (ver `docs/specs/07-seo-etica-lgpd.md`)
+- [x] Google Tag Manager (`GTM-NZ67L6QV`) com Consent Mode v2 e aviso de cookies; o GA4 (`G-HYM64H7RVD`) é configurado dentro do GTM (ver `docs/specs/07-seo-etica-lgpd.md`)
 - [x] Checklist ético do CFP em `docs/specs/07-seo-etica-lgpd.md`

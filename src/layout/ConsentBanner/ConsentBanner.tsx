@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import { site } from '@/content/site';
-import { disableGoogleAnalytics, loadGoogleAnalytics } from '@/lib/analytics';
+import { grantAnalyticsConsent, revokeAnalyticsConsent } from '@/lib/analytics';
 import { useIsClient } from '@/hooks/useIsClient';
 import { setConsent, useConsent } from '@/lib/consent';
 import { Container } from '@/ui/Container';
 
 /**
- * Aviso de cookies (LGPD): o Google Analytics só carrega depois do "Aceitar".
+ * Aviso de cookies (LGPD): as tags do GTM só são liberadas depois do "Aceitar" (Consent Mode).
  * Também aplica a escolha salva em visitas seguintes.
  */
 export function ConsentBanner() {
@@ -19,10 +19,10 @@ export function ConsentBanner() {
   useEffect(() => {
     if (consent === 'granted') {
       wasGranted.current = true;
-      loadGoogleAnalytics();
+      grantAnalyticsConsent();
     } else if (consent === 'denied' && wasGranted.current) {
       wasGranted.current = false;
-      disableGoogleAnalytics();
+      revokeAnalyticsConsent();
     }
   }, [consent]);
 

@@ -5,20 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#fff7ee" />
 
+    <!-- Consent Mode v2 (LGPD): tudo começa negado ANTES do GTM carregar. Quem já aceitou numa
+         visita anterior começa liberado; o aviso de cookies envia o "update" (src/lib/analytics.ts). -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      var consentGranted = false;
+      try {
+        consentGranted = localStorage.getItem('blanka-consent-v1') === 'granted';
+      } catch (e) {}
+      var consentValue = consentGranted ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        analytics_storage: consentValue,
+        ad_storage: consentValue,
+        ad_user_data: consentValue,
+        ad_personalization: consentValue,
+        wait_for_update: 500,
+      });
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NZ67L6QV');</script>
+    <!-- End Google Tag Manager -->
+
     <!-- SEO/AEO: título, descrição, canonical, Open Graph, ícones e JSON-LD são gerados a partir
          de src/content pelo seo.plugin.ts (fonte única, sempre em sincronia com a página). -->
     <!--seo-head-->
-
-    <!-- Google Analytics 4 (G-HYM64H7RVD): NÃO colar a tag aqui. Ela é inserida por
-         src/lib/analytics.ts só depois que a pessoa aceita os cookies (LGPD). -->
   </head>
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NZ67L6QV"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <!-- O build pré-renderiza a página inteira aqui (HTML legível por buscadores e IAs sem JS). -->
     <div id="root"><!--app-html--></div>
     <noscript>
       <p style="padding: 2rem; font-family: sans-serif">
         Blanka Finoketti · Psicóloga (CRP 07/44873) · Atendimento online e presencial em Santa Cruz
-        do Sul/RS. WhatsApp: (55) 9 9666-2726.
+        do Sul/RS. WhatsApp: (51) 9 9666-2756.
       </p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

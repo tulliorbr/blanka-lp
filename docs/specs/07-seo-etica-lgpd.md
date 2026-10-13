@@ -31,7 +31,7 @@ Requisitos que **devem ser validados pela Blanka** (ela é a responsável técni
 
 ## LGPD / privacidade
 
-- **Google Analytics 4** (`G-HYM64H7RVD`), escolhido pela Blanka. Como usa cookies, só é carregado **depois do consentimento**: aviso de cookies (`layout/ConsentBanner`) com Aceitar/Recusar; a escolha fica em `localStorage` (`blanka-consent-v1`).
+- **Google Tag Manager** (`GTM-NZ67L6QV`), com o **Google Analytics 4** (`G-HYM64H7RVD`) configurado dentro dele. O GTM carrega no `index.html` com **Consent Mode v2** começando tudo negado; as tags só gravam cookies **depois do consentimento**. Os eventos da página vão ao `dataLayer` como `{ event, ...params }` (gatilhos "Evento personalizado" no GTM): aviso de cookies (`layout/ConsentBanner`) com Aceitar/Recusar; a escolha fica em `localStorage` (`blanka-consent-v1`).
 - Recusou → o GA nunca é carregado. Retirou o consentimento depois → `ga-disable` + remoção dos cookies `_ga`. Link **Preferências de cookies** no rodapé reabre o aviso.
 - A tag do GA **não** fica no `index.html`; é inserida por `src/lib/analytics.ts`. Em dev nada é enviado (`VITE_ANALYTICS_IN_DEV=true` para testar).
 - O `SignsChecklist` **não salva** as respostas; o analytics recebe só **quantos** sinais foram marcados, nunca quais (dado de saúde é sensível pela LGPD).

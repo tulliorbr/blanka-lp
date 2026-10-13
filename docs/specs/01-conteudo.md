@@ -139,7 +139,7 @@ Cada CTA envia um evento `cta_click` com `location` (`hero`, `pains`, `signs`, `
 | Item | Bloqueia lançamento? |
 |---|---|
 | Número do **CRP** | ✅ 07/44873 |
-| WhatsApp ou link de agendamento | ✅ (55) 9 9666-2726 |
+| WhatsApp ou link de agendamento | ✅ (51) 9 9666-2756 |
 | Aprovação do Hero (opção A ou B) | **Sim** |
 | Fotos profissionais (retrato + 1–2 de ambiente/consultório) | Sim (há placeholder) |
 | Instagram, e-mail | Não |

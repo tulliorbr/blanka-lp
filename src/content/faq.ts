@@ -46,7 +46,7 @@ const items: FaqItem[] = [
     id: 'agendar',
     question: 'Como agendar a primeira consulta?',
     answer:
-      'Pelo WhatsApp (55) 9 9666-2726, usando o botão "Agendar primeira consulta" desta página.',
+      'Pelo WhatsApp (51) 9 9666-2756, usando o botão "Agendar primeira consulta" desta página.',
   },
 ];
 

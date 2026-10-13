@@ -21,7 +21,7 @@ export const seo = {
   language: 'pt-BR',
   region: 'BR-RS',
   placename: 'Santa Cruz do Sul',
-  phoneE164: '+5555996662726',
+  phoneE164: '+5551996662756',
   photo: { path: '/images/blanka.jpg', width: 800, height: 800 },
   ogImage: { path: '/og-image.jpg', width: 1200, height: 630, alt: 'Blanka Finoketti, psicóloga' },
   /** Temas que a Blanka trabalha (para "knowsAbout" e palavras-chave naturais). */

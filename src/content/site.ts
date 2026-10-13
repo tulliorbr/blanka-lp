@@ -5,7 +5,7 @@ import type { BookingConfig, NavItem, SocialLink } from './types.ts';
  */
 const booking: BookingConfig = {
   kind: 'whatsapp',
-  phone: '5555996662726',
+  phone: '5551996662756',
   message: 'Olá, Blanka! Vim pelo site e gostaria de agendar uma primeira consulta.',
 };
 
@@ -43,7 +43,7 @@ export const site = {
   name: 'Blanka Finoketti',
   role: 'Psicóloga',
   crp: 'CRP 07/44873',
-  phoneDisplay: '(55) 9 9666-2726',
+  phoneDisplay: '(51) 9 9666-2756',
   city: 'Santa Cruz do Sul/RS',
   url: 'https://blankapsico.com',
   /** Perfis oficiais: rodapé + "sameAs" no JSON-LD (identidade única para Google e IAs). */
@@ -53,9 +53,6 @@ export const site = {
   ctaShortLabel: 'Agendar',
   booking,
   nav,
-  analytics: {
-    gaMeasurementId: 'G-HYM64H7RVD',
-  },
   consent: {
     title: 'Cookies e privacidade',
     text: 'Usamos cookies do Google Analytics para entender, de forma anônima, como o site é usado: visitas, tempo de leitura e cliques. Suas respostas às perguntas da página nunca são coletadas.',

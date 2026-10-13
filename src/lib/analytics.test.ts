@@ -1,4 +1,4 @@
-import { track } from './analytics';
+import { grantAnalyticsConsent, revokeAnalyticsConsent, track } from './analytics';
 import { CONSENT_KEY, getConsent, setConsent } from './consent';
 
 describe('consentimento', () => {
@@ -15,16 +15,17 @@ describe('consentimento', () => {
   });
 });
 
-describe('track', () => {
-  const gtag = vi.fn();
-
+describe('GTM', () => {
   beforeEach(() => {
     localStorage.clear();
-    gtag.mockClear();
-    window.gtag = gtag;
+    window.dataLayer = [];
+    delete window.gtag;
+    vi.stubEnv('VITE_ANALYTICS_IN_DEV', 'true');
   });
 
   afterAll(() => {
+    vi.unstubAllEnvs();
+    delete window.dataLayer;
     delete window.gtag;
   });
 
@@ -32,14 +33,34 @@ describe('track', () => {
     track('whatsapp_click', { cta_location: 'hero' });
     setConsent('denied');
     track('whatsapp_click', { cta_location: 'hero' });
-    expect(gtag).not.toHaveBeenCalled();
+    expect(window.dataLayer).toEqual([]);
   });
 
-  it('envia o evento com os parâmetros depois do aceite', () => {
+  it('envia o evento ao dataLayer no formato do GTM depois do aceite', () => {
     setConsent('granted');
     track('whatsapp_click', { cta_location: 'hero' });
     track('signs_start');
-    expect(gtag).toHaveBeenCalledWith('event', 'whatsapp_click', { cta_location: 'hero' });
-    expect(gtag).toHaveBeenCalledWith('event', 'signs_start', {});
+    expect(window.dataLayer).toEqual([
+      { event: 'whatsapp_click', cta_location: 'hero' },
+      { event: 'signs_start' },
+    ]);
+  });
+
+  it('em dev não envia nada sem VITE_ANALYTICS_IN_DEV', () => {
+    vi.stubEnv('VITE_ANALYTICS_IN_DEV', 'false');
+    setConsent('granted');
+    track('whatsapp_click', { cta_location: 'hero' });
+    grantAnalyticsConsent();
+    expect(window.dataLayer).toEqual([]);
+  });
+
+  it('aceitar e recusar enviam o consent update', () => {
+    grantAnalyticsConsent();
+    revokeAnalyticsConsent();
+    const updates = window.dataLayer!.map((args) => Array.from(args as ArrayLike<unknown>));
+    expect(updates).toEqual([
+      ['consent', 'update', expect.objectContaining({ analytics_storage: 'granted' })],
+      ['consent', 'update', expect.objectContaining({ analytics_storage: 'denied' })],
+    ]);
   });
 });

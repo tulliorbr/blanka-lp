@@ -1,8 +1,10 @@
-import { site } from '@/content/site';
 import { getConsent } from './consent';
 
 /**
- * Google Analytics 4, carregado SÓ depois do consentimento (LGPD).
+ * Google Tag Manager (GTM-NZ67L6QV) com Consent Mode v2 (LGPD).
+ * O GTM e o "consent default" (negado) ficam no index.html; aqui só enviamos o
+ * "consent update" do aviso de cookies e os eventos da página ao dataLayer.
+ * As tags (GA4 G-HYM64H7RVD etc.) são configuradas no painel do GTM.
  * Em dev nada é enviado (só aparece no console), a menos que
  * VITE_ANALYTICS_IN_DEV=true.
  */
@@ -26,57 +28,57 @@ declare global {
   }
 }
 
-const enabled = import.meta.env.PROD || import.meta.env.VITE_ANALYTICS_IN_DEV === 'true';
-let loaded = false;
+const enabled = () => import.meta.env.PROD || import.meta.env.VITE_ANALYTICS_IN_DEV === 'true';
 
-/** Flag oficial do GA para desligar o envio: window["ga-disable-<ID>"] = true. */
-function setGaDisabled(id: string, disabled: boolean) {
-  (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] = disabled;
-}
-
-export function isAnalyticsLoaded() {
-  return loaded;
-}
-
-/** Injeta o gtag.js (a mesma tag do painel do GA4). Idempotente. */
-export function loadGoogleAnalytics(id = site.analytics.gaMeasurementId) {
-  if (!enabled || typeof window === 'undefined' || !id) return;
-  setGaDisabled(id, false); // reativa se a pessoa tinha recusado e aceitou de novo
-  if (loaded) return;
-  loaded = true;
+/** O gtag() do index.html; recriado aqui se faltar (ex.: testes). */
+function gtag(...args: unknown[]) {
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() {
-    // eslint-disable-next-line prefer-rest-params -- o gtag exige o objeto `arguments`
-    window.dataLayer!.push(arguments);
-  };
-  window.gtag('js', new Date());
-  window.gtag('config', id);
-
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
-  document.head.appendChild(script);
+  if (!window.gtag) {
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params -- o Consent Mode exige o objeto `arguments`
+      window.dataLayer!.push(arguments);
+    };
+  }
+  window.gtag(...args);
 }
 
-/** Quando a pessoa retira o consentimento: para o envio e apaga os cookies _ga. */
-export function disableGoogleAnalytics(id = site.analytics.gaMeasurementId) {
-  setGaDisabled(id, true);
+function consentUpdate(value: 'granted' | 'denied') {
+  gtag('consent', 'update', {
+    analytics_storage: value,
+    ad_storage: value,
+    ad_user_data: value,
+    ad_personalization: value,
+  });
+}
+
+/** "Aceitar" no aviso de cookies: libera as tags do GTM. */
+export function grantAnalyticsConsent() {
+  if (!enabled() || typeof window === 'undefined') return;
+  consentUpdate('granted');
+}
+
+/** Quando a pessoa retira o consentimento: bloqueia as tags e apaga os cookies do Google. */
+export function revokeAnalyticsConsent() {
+  if (typeof window === 'undefined') return;
+  consentUpdate('denied');
   const domain = location.hostname.replace(/^www\./, '');
   for (const cookie of document.cookie.split(';')) {
     const name = cookie.split('=')[0].trim();
-    if (!name.startsWith('_ga')) continue;
+    if (!/^(_ga|_gcl|_gid)/.test(name)) continue;
     for (const d of ['', `; domain=${domain}`, `; domain=.${domain}`]) {
       document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
     }
   }
 }
 
+/** Envia o evento ao dataLayer no formato do GTM: { event, ...params } (gatilho "Evento personalizado"). */
 export function track<E extends AnalyticsEvent>(
   event: E,
   ...[params]: EventMap[E] extends Record<string, never> ? [] : [EventMap[E]]
 ) {
   if (typeof window === 'undefined') return;
   if (import.meta.env.DEV) console.debug('[analytics]', event, params ?? {});
-  if (getConsent() !== 'granted' || !window.gtag) return;
-  window.gtag('event', event, params ?? {});
+  if (!enabled() || getConsent() !== 'granted') return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event, ...params });
 }

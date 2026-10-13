@@ -14,7 +14,7 @@
 | Componentes isolados | **Storybook** | Desenvolver e revisar cada componente fora da página |
 | Testes | **Vitest + Testing Library**; **Playwright** (e2e + screenshots mobile) | |
 | Qualidade | ESLint (flat config) + Prettier + `tsc --noEmit` no CI | |
-| Analytics | **Google Analytics 4** com aviso de consentimento | Escolha da Blanka; só carrega após o aceite (LGPD) |
+| Analytics | **Google Tag Manager** (GA4 dentro dele) com Consent Mode v2 | Escolha da Blanka; as tags só gravam cookies após o aceite (LGPD) |
 | Deploy | **Vercel** ou **Netlify** (estático) | Preview por PR |
 
 Gerenciador de pacotes: **npm** (pnpm não estava disponível no ambiente). Node 24 (`.nvmrc`).

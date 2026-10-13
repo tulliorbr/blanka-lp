@@ -1,12 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const GA = /googletagmanager\.com\/gtag\/js\?id=G-HYM64H7RVD/;
+const GTM = /googletagmanager\.com\/gtm\.js\?id=GTM-NZ67L6QV/;
 
-/** Intercepta o gtag.js (não envia nada ao Google) e conta quantas vezes foi pedido. */
-async function mockGtag(page: Page) {
+/** Intercepta o gtm.js e a coleta do GA (nada sai para o Google) e guarda as URLs pedidas. */
+async function mockGtm(page: Page) {
   const requests: string[] = [];
-  // Pega o script (googletagmanager) e a coleta (google-analytics): nada sai para o Google.
   await page.route(/googletagmanager\.com|google-analytics\.com/, (route) => {
     requests.push(route.request().url());
     return route.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
@@ -14,20 +13,38 @@ async function mockGtag(page: Page) {
   return requests;
 }
 
-/** Lê os eventos enviados ao dataLayer: ['event', nome, params]. */
-function events(page: Page): Promise<unknown[][]> {
+/** Lê o dataLayer: comandos do Consent Mode (arguments) e eventos do GTM ({ event }). */
+function dataLayer(page: Page) {
   return page.evaluate(() => {
-    const layer = (window as unknown as { dataLayer?: ArrayLike<unknown>[] }).dataLayer ?? [];
-    return layer.map((args) => Array.from(args)).filter((args) => args[0] === 'event');
+    const layer = (window as unknown as { dataLayer?: unknown[] }).dataLayer ?? [];
+    const consent = layer
+      .filter((e) => typeof e === 'object' && e !== null && 'length' in e)
+      .map((args) => Array.from(args as ArrayLike<unknown>))
+      .filter((args) => args[0] === 'consent');
+    const events = layer.filter(
+      (e): e is Record<string, unknown> =>
+        typeof e === 'object' && e !== null && !('length' in e) && 'event' in e,
+    );
+    return { consent, events };
   });
 }
 
-test('o aviso aparece e o Google Analytics não carrega antes da escolha', async ({ page }) => {
-  const requests = await mockGtag(page);
+/** Último estado de analytics_storage enviado ao Consent Mode. */
+async function analyticsStorage(page: Page) {
+  const { consent } = await dataLayer(page);
+  return (consent.at(-1)?.[2] as { analytics_storage?: string } | undefined)?.analytics_storage;
+}
+
+test('o aviso aparece e o GTM começa com tudo negado antes da escolha', async ({ page }) => {
+  const requests = await mockGtm(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Cookies e privacidade' })).toBeVisible();
-  await page.waitForTimeout(1000);
-  expect(requests).toEqual([]);
+  await expect.poll(() => requests.filter((u) => GTM.test(u)).length).toBe(1);
+  const { consent, events } = await dataLayer(page);
+  expect(consent).toEqual([
+    ['consent', 'default', expect.objectContaining({ analytics_storage: 'denied', ad_storage: 'denied' })],
+  ]);
+  expect(events.filter((e) => !String(e.event).startsWith('gtm.'))).toEqual([]);
   const results = await new AxeBuilder({ page })
     .include('[aria-labelledby="consent-title"]')
     .analyze();
@@ -36,22 +53,22 @@ test('o aviso aparece e o Google Analytics não carrega antes da escolha', async
   ).toEqual([]);
 });
 
-test('recusar: some, não carrega o GA e lembra a escolha', async ({ page }) => {
-  const requests = await mockGtag(page);
+test('recusar: some, continua negado e lembra a escolha', async ({ page }) => {
+  await mockGtm(page);
   await page.goto('/');
   await page.getByRole('button', { name: 'Recusar' }).click();
   await expect(page.getByRole('heading', { name: 'Cookies e privacidade' })).toBeHidden();
   await page.reload();
   await page.waitForTimeout(1500);
   await expect(page.getByRole('heading', { name: 'Cookies e privacidade' })).toHaveCount(0);
-  expect(requests).toEqual([]);
+  expect(await analyticsStorage(page)).toBe('denied');
 });
 
-test('aceitar: carrega o GA e registra WhatsApp e sinais (só a quantidade)', async ({ page }) => {
-  const requests = await mockGtag(page);
+test('aceitar: libera o GTM e registra WhatsApp e sinais (só a quantidade)', async ({ page }) => {
+  await mockGtm(page);
   await page.goto('/');
   await page.getByRole('button', { name: 'Aceitar' }).click();
-  await expect.poll(() => requests.filter((u) => GA.test(u)).length).toBe(1);
+  await expect.poll(() => analyticsStorage(page)).toBe('granted');
 
   // Clique no WhatsApp (sem sair da página).
   await page.evaluate(() =>
@@ -67,17 +84,17 @@ test('aceitar: carrega o GA e registra WhatsApp e sinais (só a quantidade)', as
   await boxes.nth(3).click();
 
   await expect
-    .poll(async () => (await events(page)).map((e) => e[1]))
+    .poll(async () => (await dataLayer(page)).events.map((e) => e.event))
     .toEqual(expect.arrayContaining(['whatsapp_click', 'signs_start', 'signs_checked']));
-  const sent = await events(page);
-  expect(sent).toContainEqual(['event', 'whatsapp_click', { cta_location: 'hero' }]);
-  expect(sent).toContainEqual(['event', 'signs_checked', { signs_count: 2 }]);
+  const sent = (await dataLayer(page)).events;
+  expect(sent).toContainEqual({ event: 'whatsapp_click', cta_location: 'hero' });
+  expect(sent).toContainEqual({ event: 'signs_checked', signs_count: 2 });
   // Nenhum evento carrega quais sinais foram marcados.
   expect(JSON.stringify(sent)).not.toMatch(/ansiedade|repeat|persist|intense/);
 });
 
 test('"Preferências de cookies" no rodapé reabre o aviso', async ({ page }) => {
-  await mockGtag(page);
+  await mockGtm(page);
   await page.goto('/');
   await page.getByRole('button', { name: 'Recusar' }).click();
   await page.getByRole('button', { name: 'Preferências de cookies' }).click();
